@@ -1,0 +1,25 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def lowestCommonAncestor(self, root: TreeNode, p: TreeNode, q: TreeNode) -> TreeNode:
+        res = [root]
+
+        def search(root):
+            if not root:
+                return
+            elif root.val > p.val and root.val > q.val:
+                search(root.left)
+            elif root.val < p.val and root.val < q.val:
+                search(root.right)
+            else:
+                res[0] = root
+                return 
+
+        search(root)
+        return res[0]
+        
